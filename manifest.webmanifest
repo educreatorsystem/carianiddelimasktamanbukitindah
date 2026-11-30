@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "Sistem Carian ID DELIMa - SK Taman Bukit Indah",
+  "short_name": "DELIMa SKTBI",
+  "description": "Sistem Carian ID DELIMa Murid Sekolah Kebangsaan Taman Bukit Indah",
+  "lang": "ms-MY",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#f0f7ff",
+  "theme_color": "#006ec5",
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cari Murid",
+      "short_name": "Cari",
+      "description": "Buka sistem carian DELIMa",
+      "url": "./"
+    }
+  ]
+}

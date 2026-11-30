@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#006ec5">
+  <meta name="description" content="Sistem Carian ID DELIMa Murid Sekolah Kebangsaan Taman Bukit Indah">
+  <title>Sistem Carian ID DELIMa | SK Taman Bukit Indah</title>
+
+  <!-- PWA / Android / iOS -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DELIMa SKTBI">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="application-name" content="DELIMa SK Taman Bukit Indah">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    :root {
+      --ocean-50: #f0f7ff;
+      --ocean-100: #e0effe;
+      --ocean-200: #b9dffd;
+      --ocean-300: #7cc5fb;
+      --ocean-400: #36a8f6;
+      --ocean-500: #0c8ce7;
+      --ocean-600: #006ec5;
+      --ocean-700: #0058a0;
+      --ocean-800: #044b84;
+      --ocean-900: #03406e;
+      --mint-50: #edfcf5;
+      --mint-100: #d3f8e6;
+      --mint-200: #aaf0d1;
+      --mint-500: #1fb47d;
+      --mint-600: #178f64;
+      --mint-700: #167352;
+      --mint-800: #155b43;
+      --danger-50: #fff1f2;
+      --danger-200: #fecdd3;
+      --danger-500: #ef4444;
+      --danger-700: #be123c;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --amber-500: #f59e0b;
+      --amber-800: #92400e;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(3, 64, 110, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--ocean-50);
+      color: var(--ocean-900);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    .header {
+      background: var(--white);
+      border-bottom: 1px solid var(--ocean-100);
+      box-shadow: 0 3px 16px rgba(3, 64, 110, 0.06);
+    }
+    .header-inner,
+    .main {
+      width: min(100% - 32px, 760px);
+      margin-inline: auto;
+    }
+    .header-inner {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-block: 14px;
+    }
+    .school-logo {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: var(--ocean-50);
+      border: 1px solid var(--ocean-100);
+      flex: 0 0 auto;
+    }
+    .school-heading { min-width: 0; flex: 1; }
+    .school-name {
+      margin: 0;
+      color: var(--ocean-800);
+      font-size: clamp(16px, 3vw, 20px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .system-name {
+      margin: 4px 0 0;
+      color: var(--ocean-500);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .secure-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: var(--mint-100);
+      color: var(--mint-700);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon { width: 18px; height: 18px; stroke-width: 2; }
+    .icon-sm { width: 16px; height: 16px; }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-block: 24px 40px;
+    }
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 15px;
+      border: 1px solid var(--amber-200);
+      border-radius: 14px;
+      background: var(--amber-50);
+      color: var(--amber-800);
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+    .notice .icon { color: var(--amber-500); flex: 0 0 auto; margin-top: 1px; }
+
+    .search-wrap { position: relative; }
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ocean-400);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .search-input {
+      width: 100%;
+      height: 54px;
+      padding: 0 50px 0 48px;
+      border: 2px solid var(--ocean-200);
+      border-radius: 16px;
+      background: var(--white);
+      color: var(--ocean-900);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-input::placeholder { color: #83afd0; font-weight: 500; }
+    .search-input:focus {
+      border-color: var(--ocean-500);
+      box-shadow: 0 0 0 4px var(--ocean-100);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ocean-400);
+      display: grid;
+      place-items: center;
+    }
+    .clear-btn:hover { background: var(--ocean-100); color: var(--ocean-700); }
+
+    .suggestions {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 7px);
+      width: 100%;
+      max-height: 320px;
+      overflow-y: auto;
+      border: 1px solid var(--ocean-100);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .suggestion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 0;
+      border-bottom: 1px solid var(--ocean-50);
+      background: var(--white);
+      text-align: left;
+      color: inherit;
+    }
+    .suggestion-btn:last-child { border-bottom: 0; }
+    .suggestion-btn:hover,
+    .suggestion-btn:focus-visible { background: var(--ocean-50); outline: none; }
+    .suggestion-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--ocean-100);
+      color: var(--ocean-700);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .suggestion-content { min-width: 0; flex: 1; }
+    .suggestion-name {
+      margin: 0;
+      color: var(--ocean-800);
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .suggestion-class { margin: 2px 0 0; color: #7297b3; font-size: 11px; font-weight: 600; }
+    mark { background: var(--ocean-200); color: var(--ocean-900); border-radius: 3px; }
+    .suggestion-empty { padding: 15px; color: #7297b3; font-size: 13px; font-weight: 600; text-align: center; }
+
+    .state {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      color: #7297b3;
+    }
+    .state-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--ocean-100);
+      color: var(--ocean-400);
+    }
+    .state p { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 600; }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--ocean-400);
+      animation: pulse 1s infinite;
+    }
+    .dot:nth-child(2) { animation-delay: .2s; }
+    .dot:nth-child(3) { animation-delay: .4s; }
+    @keyframes pulse { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn .3s ease; }
+
+    .error-state {
+      min-height: auto;
+      align-items: stretch;
+      text-align: left;
+      padding: 15px;
+      border: 1px solid var(--danger-200);
+      border-radius: 14px;
+      background: var(--danger-50);
+      color: var(--danger-700);
+    }
+    .error-row { display: flex; align-items: flex-start; gap: 10px; }
+    .error-row .icon { flex: 0 0 auto; }
+    .error-title { margin: 0; font-size: 13px; font-weight: 800; }
+    .error-message { margin: 4px 0 0; font-size: 12px; line-height: 1.55; font-weight: 600; }
+    .retry-btn {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--danger-500);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--ocean-100);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      padding: 17px 18px;
+      background: linear-gradient(110deg, var(--ocean-700), var(--ocean-500));
+      color: var(--white);
+    }
+    .student-row { display: flex; align-items: center; gap: 12px; }
+    .student-avatar {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(255,255,255,.18);
+      font-size: 18px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .student-info { min-width: 0; }
+    .student-name {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    .student-class { margin: 4px 0 0; color: #cae8ff; font-size: 12px; font-weight: 600; }
+    .card-body { display: flex; flex-direction: column; gap: 18px; padding: 18px; }
+    .section-label {
+      display: block;
+      margin: 0 0 8px;
+      color: #6f96b3;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .value-row { display: flex; align-items: stretch; gap: 8px; }
+    .value-box {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--ocean-50);
+      color: var(--ocean-800);
+    }
+    .value-box .icon { color: var(--ocean-400); flex: 0 0 auto; }
+    .value-text { min-width: 0; font-size: 13px; line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
+    .icon-btn {
+      width: 42px;
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ocean-100);
+      color: var(--ocean-700);
+      transition: transform .15s, background .2s;
+      flex: 0 0 auto;
+    }
+    .icon-btn:hover { background: var(--ocean-200); }
+    .icon-btn:active { transform: scale(.96); }
+    .divider { height: 1px; background: var(--ocean-100); }
+    .verify-heading { display: flex; align-items: center; gap: 7px; color: var(--ocean-600); }
+    .verify-text { margin: 0 0 11px; color: #6f96b3; font-size: 12px; line-height: 1.55; font-weight: 500; }
+    .verify-form { display: flex; gap: 8px; }
+    .ic-input {
+      min-width: 0;
+      flex: 1;
+      height: 48px;
+      padding: 0 13px;
+      border: 2px solid var(--ocean-200);
+      border-radius: 12px;
+      background: var(--ocean-50);
+      color: var(--ocean-800);
+      outline: none;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: .25em;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .ic-input:focus { border-color: var(--ocean-500); box-shadow: 0 0 0 4px var(--ocean-100); }
+    .verify-btn {
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--mint-500);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      transition: background .2s, transform .15s;
+    }
+    .verify-btn:hover { background: var(--mint-600); }
+    .verify-btn:active { transform: scale(.97); }
+    .inline-error {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--danger-200);
+      border-radius: 11px;
+      background: var(--danger-50);
+      color: var(--danger-700);
+      font-size: 11px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+    .password-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border: 1px solid var(--mint-200);
+      border-radius: 12px;
+      background: var(--mint-50);
+      color: var(--mint-800);
+    }
+    .password-value { font-size: 14px; line-height: 1.4; font-weight: 800; letter-spacing: .03em; overflow-wrap: anywhere; }
+    .password-copy {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--mint-600);
+      flex: 0 0 auto;
+    }
+    .password-copy:hover { background: var(--mint-100); }
+
+    .stats {
+      margin-top: 8px;
+      padding-top: 22px;
+      border-top: 1px solid var(--ocean-100);
+      text-align: center;
+      color: var(--ocean-600);
+    }
+    .stats-main { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 800; }
+    .stats-sub { margin: 5px 0 0; color: #8db0c9; font-size: 10px; font-weight: 600; }
+
+    .toast-container {
+      position: fixed;
+      z-index: 100;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(360px, calc(100vw - 32px));
+    }
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: var(--white);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 700;
+      animation: toastIn .3s ease;
+      transition: opacity .25s;
+    }
+    .toast.success { background: var(--mint-500); }
+    .toast.error { background: var(--danger-500); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 560px) {
+      .header-inner, .main { width: min(100% - 24px, 760px); }
+      .header-inner { gap: 11px; }
+      .school-logo { width: 52px; height: 52px; }
+      .secure-badge { display: none; }
+      .system-name { font-size: 10px; }
+      .main { padding-top: 18px; }
+      .verify-label { display: none; }
+      .verify-btn { padding-inline: 14px; }
+      .card-body { padding: 16px; }
+    }
+
+
+    /* PWA installation UI */
+    .pwa-install-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--ocean-200);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffffff, #f7fbff);
+      box-shadow: 0 6px 18px rgba(3, 64, 110, .06);
+    }
+    .pwa-install-copy { min-width: 0; }
+    .pwa-install-title {
+      margin: 0;
+      color: var(--ocean-800);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 800;
+    }
+    .pwa-install-sub {
+      margin: 2px 0 0;
+      color: #7699b3;
+      font-size: 10px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .pwa-install-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--ocean-600);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      transition: transform .15s, background .2s;
+    }
+    .pwa-install-btn:hover { background: var(--ocean-700); }
+    .pwa-install-btn:active { transform: scale(.97); }
+    .pwa-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: end center;
+      padding: 16px;
+      background: rgba(2, 25, 45, .42);
+      backdrop-filter: blur(4px);
+    }
+    .pwa-sheet-card {
+      width: min(520px, 100%);
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 22px 60px rgba(0,0,0,.22);
+      color: var(--ocean-900);
+    }
+    .pwa-sheet-card h2 { margin: 0 0 8px; font-size: 16px; color: var(--ocean-800); }
+    .pwa-sheet-card p, .pwa-sheet-card li { font-size: 12px; line-height: 1.6; color: #5f819b; font-weight: 600; }
+    .pwa-sheet-card ol { margin: 10px 0 0; padding-left: 20px; }
+    .pwa-sheet-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .pwa-close-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--ocean-100);
+      color: var(--ocean-800);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    @media (max-width: 560px) {
+      .pwa-install-panel { align-items: flex-start; }
+      .pwa-install-btn { min-width: 86px; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <img
+        id="school-logo"
+        class="school-logo"
+        src="./assets/logo-sekolah.png"
+        alt="Logo Sekolah Kebangsaan Taman Bukit Indah"
+        referrerpolicy="no-referrer"
+      >
+      <div class="school-heading">
+        <h1 class="school-name">SEKOLAH KEBANGSAAN TAMAN BUKIT INDAH</h1>
+        <p class="system-name">SISTEM CARIAN ID DELIMa MURID</p>
+      </div>
+      <div class="secure-badge" title="Pengesahan 4 digit disediakan">
+        <i data-lucide="shield-check" class="icon-sm"></i>
+        Pengesahan
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <main class="main">
+    <div class="notice">
+      <i data-lucide="triangle-alert" class="icon"></i>
+      <span>Maklumat ini adalah sulit. Sila jaga kerahsiaan data murid dan gunakan sistem ini untuk urusan rasmi sahaja.</span>
+    </div>
+
+
+    <section id="pwa-install-panel" class="pwa-install-panel hidden" aria-live="polite">
+      <div class="pwa-install-copy">
+        <p class="pwa-install-title">Pasang sebagai aplikasi</p>
+        <p id="pwa-install-sub" class="pwa-install-sub">Akses lebih pantas dari skrin utama Android atau iPhone/iPad.</p>
+      </div>
+      <button id="pwa-install-btn" class="pwa-install-btn" type="button">
+        <i data-lucide="download" class="icon-sm"></i>
+        <span>Pasang</span>
+      </button>
+    </section>
+
+    <div class="search-wrap">
+      <i data-lucide="search" class="icon search-icon"></i>
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Cari nama murid..."
+        aria-label="Cari nama murid"
+        aria-controls="suggestions"
+        aria-expanded="false"
+      >
+      <button id="clear-btn" class="clear-btn hidden" type="button" title="Kosongkan carian" aria-label="Kosongkan carian">
+        <i data-lucide="x" class="icon-sm"></i>
+      </button>
+      <div id="suggestions" class="suggestions hidden" role="listbox"></div>
+    </div>
+
+    <section id="loading-state" class="state" aria-live="polite">
+      <div class="dots" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <p>Memuatkan data murid...</p>
+    </section>
+
+    <section id="empty-state" class="state hidden">
+      <div class="state-icon"><i data-lucide="users" class="icon"></i></div>
+      <p>Taip sekurang-kurangnya dua huruf nama murid untuk memulakan carian.</p>
+    </section>
+
+    <section id="error-state" class="state error-state hidden" aria-live="assertive">
+      <div class="error-row">
+        <i data-lucide="circle-alert" class="icon"></i>
+        <div>
+          <p class="error-title">Data murid gagal dimuatkan</p>
+          <p id="error-message" class="error-message"></p>
+        </div>
+      </div>
+      <button id="retry-btn" class="retry-btn" type="button">Cuba semula</button>
+    </section>
+
+    <section id="student-card" class="card fade-in hidden" aria-live="polite">
+      <div class="card-header">
+        <div class="student-row">
+          <div id="avatar" class="student-avatar"></div>
+          <div class="student-info">
+            <p id="student-name" class="student-name"></p>
+            <p id="student-class" class="student-class"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div>
+          <span class="section-label">ID Emel DELIMa</span>
+          <div class="value-row">
+            <div class="value-box">
+              <i data-lucide="mail" class="icon"></i>
+              <span id="student-email" class="value-text"></span>
+            </div>
+            <button id="copy-email-btn" class="icon-btn" type="button" title="Salin ID DELIMa" aria-label="Salin ID DELIMa">
+              <i data-lucide="copy" class="icon-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <div class="verify-heading">
+            <i data-lucide="lock-keyhole" class="icon-sm"></i>
+            <span class="section-label" style="margin:0">Pengesahan Keselamatan</span>
+          </div>
+          <p class="verify-text">Masukkan <strong>4 digit terakhir</strong> nombor kad pengenalan murid untuk melihat kata laluan.</p>
+          <div class="verify-form">
+            <input
+              id="ic-input"
+              class="ic-input"
+              type="password"
+              maxlength="4"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              autocomplete="off"
+              placeholder="••••"
+              aria-label="Empat digit terakhir nombor kad pengenalan"
+            >
+            <button id="verify-btn" class="verify-btn" type="button">
+              <i data-lucide="shield-check" class="icon-sm"></i>
+              <span class="verify-label">Sahkan</span>
+            </button>
+          </div>
+          <div id="verify-error" class="inline-error hidden">
+            <i data-lucide="circle-x" class="icon-sm"></i>
+            <span>Pengesahan gagal. Sila masukkan 4 digit terakhir nombor kad pengenalan dengan betul.</span>
+          </div>
+        </div>
+
+        <div id="password-section" class="hidden fade-in">
+          <div class="divider" style="margin-bottom:18px"></div>
+          <div class="verify-heading" style="color:var(--mint-600); margin-bottom:8px">
+            <i data-lucide="key-round" class="icon-sm"></i>
+            <span class="section-label" style="margin:0; color:var(--mint-600)">Kata Laluan DELIMa</span>
+          </div>
+          <div class="password-box">
+            <span id="student-password" class="password-value"></span>
+            <button id="copy-password-btn" class="password-copy" type="button" title="Salin kata laluan" aria-label="Salin kata laluan">
+              <i data-lucide="copy" class="icon-sm"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="stats" class="stats hidden">
+      <div class="stats-main">
+        <i data-lucide="database" class="icon-sm"></i>
+        <span id="stats-text"></span>
+      </div>
+      <p class="stats-sub">Data dibaca daripada Google Sheet yang diterbitkan sebagai CSV.</p>
+    </footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    const CONFIG = Object.freeze({
+      schoolName: "SEKOLAH KEBANGSAAN TAMAN BUKIT INDAH",
+      logoUrl: "./assets/logo-sekolah.png",
+      csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSVbxV2-v8dkEDIRbaTn0xcgb3YpRM1-2uKMUxtOIvrlSQS6mOJtjJPTSHyQI11wZWTFzzf_57W5iWn/pub?gid=824754415&single=true&output=csv"
+    });
+
+    const elements = {};
+    let students = [];
+    let selectedStudent = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      Object.assign(elements, {
+        searchInput: document.getElementById("search-input"),
+        clearBtn: document.getElementById("clear-btn"),
+        suggestions: document.getElementById("suggestions"),
+        loadingState: document.getElementById("loading-state"),
+        emptyState: document.getElementById("empty-state"),
+        errorState: document.getElementById("error-state"),
+        errorMessage: document.getElementById("error-message"),
+        retryBtn: document.getElementById("retry-btn"),
+        studentCard: document.getElementById("student-card"),
+        avatar: document.getElementById("avatar"),
+        studentName: document.getElementById("student-name"),
+        studentClass: document.getElementById("student-class"),
+        studentEmail: document.getElementById("student-email"),
+        icInput: document.getElementById("ic-input"),
+        verifyBtn: document.getElementById("verify-btn"),
+        verifyError: document.getElementById("verify-error"),
+        passwordSection: document.getElementById("password-section"),
+        studentPassword: document.getElementById("student-password"),
+        copyEmailBtn: document.getElementById("copy-email-btn"),
+        copyPasswordBtn: document.getElementById("copy-password-btn"),
+        stats: document.getElementById("stats"),
+        statsText: document.getElementById("stats-text"),
+        toastContainer: document.getElementById("toast-container")
+      });
+
+      document.getElementById("school-logo").src = CONFIG.logoUrl;
+      bindEvents();
+      renderIcons();
+      loadData();
+    });
+
+    function bindEvents() {
+      elements.searchInput.addEventListener("input", handleSearch);
+      elements.searchInput.addEventListener("keydown", handleSearchKeydown);
+      elements.clearBtn.addEventListener("click", resetSearch);
+      elements.retryBtn.addEventListener("click", loadData);
+      elements.verifyBtn.addEventListener("click", verifyIC);
+      elements.icInput.addEventListener("input", () => {
+        elements.icInput.value = elements.icInput.value.replace(/\D/g, "").slice(0, 4);
+        elements.verifyError.classList.add("hidden");
+      });
+      elements.icInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          verifyIC();
+        }
+      });
+      elements.copyEmailBtn.addEventListener("click", () => {
+        if (selectedStudent) copyText(selectedStudent.email, "ID DELIMa berjaya disalin.");
+      });
+      elements.copyPasswordBtn.addEventListener("click", () => {
+        if (selectedStudent) copyText(selectedStudent.password, "Kata laluan berjaya disalin.");
+      });
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".search-wrap")) closeSuggestions();
+      });
+    }
+
+    function renderIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function loadData() {
+      showOnlyState("loading");
+      elements.stats.classList.add("hidden");
+      students = [];
+      selectedStudent = null;
+
+      try {
+        const requestUrl = `${CONFIG.csvUrl}&_=${Date.now()}`;
+        const response = await fetch(requestUrl, {
+          method: "GET",
+          cache: "no-store",
+          redirect: "follow"
+        });
+
+        if (!response.ok) {
+          throw new Error(`Google Sheet memberikan status HTTP ${response.status}.`);
+        }
+
+        const text = await response.text();
+        if (!text || !text.trim()) {
+          throw new Error("Fail CSV kosong atau tidak dapat dibaca.");
+        }
+
+        students = parseStudents(text);
+        if (!students.length) {
+          throw new Error("Tiada rekod murid ditemui. Semak tajuk kolum dan kandungan Google Sheet.");
+        }
+
+        students.sort((a, b) => a.name.localeCompare(b.name, "ms", { sensitivity: "base" }));
+        elements.statsText.textContent = `${students.length} murid berjaya dimuatkan`;
+        elements.stats.classList.remove("hidden");
+        showOnlyState("empty");
+      } catch (error) {
+        console.error(error);
+        const isFileProtocol = window.location.protocol === "file:";
+        elements.errorMessage.textContent = isFileProtocol
+          ? "Sila buka sistem melalui GitHub Pages atau pelayan web, bukan dengan klik terus fail index.html. Pastikan juga Google Sheet telah diterbitkan kepada web sebagai CSV."
+          : `${error.message || "Ralat tidak diketahui."} Pastikan Google Sheet telah diterbitkan kepada web dan boleh diakses oleh sesiapa yang mempunyai pautan.`;
+        showOnlyState("error");
+      }
+    }
+
+    function showOnlyState(state) {
+      elements.loadingState.classList.toggle("hidden", state !== "loading");
+      elements.emptyState.classList.toggle("hidden", state !== "empty");
+      elements.errorState.classList.toggle("hidden", state !== "error");
+      if (state !== "student") elements.studentCard.classList.add("hidden");
+      renderIcons();
+    }
+
+    function parseStudents(csvText) {
+      const rows = parseCSVRows(csvText.replace(/^\uFEFF/, ""));
+      if (rows.length < 2) return [];
+
+      const headerRowIndex = rows.findIndex(row => row.some(cell => normalizeHeader(cell).includes("nama")));
+      const headerIndex = headerRowIndex >= 0 ? headerRowIndex : 0;
+      const headers = rows[headerIndex].map(normalizeHeader);
+
+      const index = {
+        email: findHeader(headers, ["emel", "email", "id emel delima", "id delima", "emel delima", "email delima"]),
+        name: findHeader(headers, ["nama", "nama murid", "nama penuh", "name", "student name"]),
+        year: findHeader(headers, ["tahun tingkatan", "tahun", "tingkatan", "year", "form"]),
+        className: findHeader(headers, ["kelas", "nama kelas", "class"]),
+        ic: findHeader(headers, ["no kp murid", "no kp", "nombor kp", "no kad pengenalan", "nombor kad pengenalan", "mykad", "ic", "nokp"]),
+        password: findHeader(headers, ["password", "password delima", "kata laluan", "kata laluan delima", "katalaluan"])
+      };
+
+      // Sokongan susunan asal: Emel | Nama | Tahun/Tingkatan | Kelas | NO KP MURID | PASSWORD
+      if (index.email < 0) index.email = 0;
+      if (index.name < 0) index.name = 1;
+      if (index.year < 0) index.year = 2;
+      if (index.className < 0) index.className = 3;
+      if (index.ic < 0) index.ic = 4;
+      if (index.password < 0) index.password = 5;
+
+      const requiredMaxIndex = Math.max(index.email, index.name, index.ic, index.password);
+      const seen = new Set();
+      const result = [];
+
+      for (const row of rows.slice(headerIndex + 1)) {
+        if (!row || row.length <= requiredMaxIndex) continue;
+
+        const student = {
+          email: cleanCell(row[index.email]),
+          name: cleanCell(row[index.name]),
+          year: cleanCell(row[index.year]),
+          className: cleanCell(row[index.className]),
+          ic: cleanCell(row[index.ic]),
+          password: cleanCell(row[index.password])
+        };
+
+        if (!student.name || !student.email) continue;
+        const key = `${student.name.toLowerCase()}|${student.email.toLowerCase()}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        result.push(student);
+      }
+
+      return result;
+    }
+
+    function parseCSVRows(text) {
+      const rows = [];
+      let row = [];
+      let value = "";
+      let quoted = false;
+
+      for (let i = 0; i < text.length; i += 1) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (quoted) {
+          if (char === '"' && next === '"') {
+            value += '"';
+            i += 1;
+          } else if (char === '"') {
+            quoted = false;
+          } else {
+            value += char;
+          }
+        } else if (char === '"') {
+          quoted = true;
+        } else if (char === ",") {
+          row.push(value);
+          value = "";
+        } else if (char === "\n") {
+          row.push(value.replace(/\r$/, ""));
+          rows.push(row);
+          row = [];
+          value = "";
+        } else {
+          value += char;
+        }
+      }
+
+      if (value.length || row.length) {
+        row.push(value.replace(/\r$/, ""));
+        rows.push(row);
+      }
+
+      return rows.filter(currentRow => currentRow.some(cell => String(cell).trim() !== ""));
+    }
+
+    function normalizeHeader(value) {
+      return String(value || "")
+        .replace(/^\uFEFF/, "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function findHeader(headers, aliases) {
+      const normalizedAliases = aliases.map(normalizeHeader);
+      let index = headers.findIndex(header => normalizedAliases.includes(header));
+      if (index >= 0) return index;
+      index = headers.findIndex(header => normalizedAliases.some(alias => header.includes(alias) || alias.includes(header)));
+      return index;
+    }
+
+    function cleanCell(value) {
+      return String(value ?? "").trim().replace(/^['\s]+|['\s]+$/g, "");
+    }
+
+    function handleSearch() {
+      const query = elements.searchInput.value.trim();
+      elements.clearBtn.classList.toggle("hidden", query.length === 0);
+      elements.studentCard.classList.add("hidden");
+      selectedStudent = null;
+
+      if (query.length < 2) {
+        closeSuggestions();
+        showOnlyState("empty");
+        return;
+      }
+
+      const normalizedQuery = normalizeText(query);
+      const matches = students
+        .filter(student => normalizeText(student.name).includes(normalizedQuery))
+        .slice(0, 12);
+
+      renderSuggestions(matches, query);
+      elements.emptyState.classList.add("hidden");
+      elements.errorState.classList.add("hidden");
+    }
+
+    function handleSearchKeydown(event) {
+      if (event.key === "Escape") {
+        closeSuggestions();
+        return;
+      }
+      if (event.key === "Enter") {
+        const firstButton = elements.suggestions.querySelector("button[data-index]");
+        if (firstButton) {
+          event.preventDefault();
+          firstButton.click();
+        }
+      }
+    }
+
+    function normalizeText(value) {
+      return String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderSuggestions(matches, query) {
+      elements.suggestions.replaceChildren();
+
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "suggestion-empty";
+        empty.textContent = "Tiada murid ditemui.";
+        elements.suggestions.appendChild(empty);
+      } else {
+        matches.forEach(student => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "suggestion-btn";
+          button.dataset.index = String(students.indexOf(student));
+          button.setAttribute("role", "option");
+
+          const avatar = document.createElement("span");
+          avatar.className = "suggestion-avatar";
+          avatar.textContent = getInitial(student.name);
+
+          const content = document.createElement("span");
+          content.className = "suggestion-content";
+
+          const name = document.createElement("p");
+          name.className = "suggestion-name";
+          appendHighlightedText(name, student.name, query);
+
+          const className = document.createElement("p");
+          className.className = "suggestion-class";
+          className.textContent = formatClass(student);
+
+          content.append(name, className);
+          button.append(avatar, content);
+          button.addEventListener("click", () => selectStudent(Number(button.dataset.index)));
+          elements.suggestions.appendChild(button);
+        });
+      }
+
+      elements.suggestions.classList.remove("hidden");
+      elements.searchInput.setAttribute("aria-expanded", "true");
+    }
+
+    function appendHighlightedText(container, fullText, query) {
+      const normalizedFull = normalizeText(fullText);
+      const normalizedQuery = normalizeText(query);
+      const index = normalizedFull.indexOf(normalizedQuery);
+
+      if (index < 0) {
+        container.textContent = fullText;
+        return;
+      }
+
+      // Nama biasanya ASCII; kaedah ini mengekalkan teks asal tanpa memasukkan HTML daripada Google Sheet.
+      container.appendChild(document.createTextNode(fullText.slice(0, index)));
+      const mark = document.createElement("mark");
+      mark.textContent = fullText.slice(index, index + query.length);
+      container.appendChild(mark);
+      container.appendChild(document.createTextNode(fullText.slice(index + query.length)));
+    }
+
+    function selectStudent(index) {
+      const student = students[index];
+      if (!student) return;
+
+      selectedStudent = student;
+      elements.searchInput.value = student.name;
+      elements.clearBtn.classList.remove("hidden");
+      closeSuggestions();
+
+      elements.avatar.textContent = getInitial(student.name);
+      elements.studentName.textContent = student.name;
+      elements.studentClass.textContent = formatClass(student);
+      elements.studentEmail.textContent = student.email;
+      elements.icInput.value = "";
+      elements.verifyError.classList.add("hidden");
+      elements.passwordSection.classList.add("hidden");
+      elements.studentPassword.textContent = "";
+
+      elements.loadingState.classList.add("hidden");
+      elements.emptyState.classList.add("hidden");
+      elements.errorState.classList.add("hidden");
+      elements.studentCard.classList.remove("hidden");
+      elements.icInput.focus();
+      renderIcons();
+    }
+
+    function formatClass(student) {
+      const parts = [student.year, student.className].filter(Boolean);
+      return parts.length ? parts.join(" • ") : "Maklumat kelas tidak dinyatakan";
+    }
+
+    function getInitial(name) {
+      return String(name || "?").trim().charAt(0).toUpperCase() || "?";
+    }
+
+    function closeSuggestions() {
+      elements.suggestions.classList.add("hidden");
+      elements.searchInput.setAttribute("aria-expanded", "false");
+    }
+
+    function resetSearch() {
+      selectedStudent = null;
+      elements.searchInput.value = "";
+      elements.clearBtn.classList.add("hidden");
+      elements.studentCard.classList.add("hidden");
+      elements.icInput.value = "";
+      elements.passwordSection.classList.add("hidden");
+      closeSuggestions();
+      showOnlyState("empty");
+      elements.searchInput.focus();
+    }
+
+    function verifyIC() {
+      if (!selectedStudent) return;
+      const input = elements.icInput.value.replace(/\D/g, "");
+      const digits = selectedStudent.ic.replace(/\D/g, "");
+      const lastFour = digits.slice(-4);
+
+      if (input.length === 4 && lastFour && input === lastFour) {
+        elements.verifyError.classList.add("hidden");
+        elements.studentPassword.textContent = selectedStudent.password || "Tiada kata laluan direkodkan";
+        elements.passwordSection.classList.remove("hidden");
+        showToast("Pengesahan berjaya. Kata laluan dipaparkan.", "success");
+      } else {
+        elements.verifyError.classList.remove("hidden");
+        elements.passwordSection.classList.add("hidden");
+        showToast("Pengesahan gagal. Sila cuba semula.", "error");
+      }
+      renderIcons();
+    }
+
+    async function copyText(text, successMessage) {
+      if (!text) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand("copy");
+          textarea.remove();
+          if (!copied) throw new Error("Salinan gagal");
+        }
+        showToast(successMessage, "success");
+      } catch (error) {
+        console.error(error);
+        showToast("Tidak dapat menyalin secara automatik.", "error");
+      }
+    }
+
+    function showToast(message, type) {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type === "success" ? "success" : "error"}`;
+
+      const icon = document.createElement("i");
+      icon.setAttribute("data-lucide", type === "success" ? "circle-check" : "circle-x");
+      icon.className = "icon-sm";
+
+      const text = document.createElement("span");
+      text.textContent = message;
+      toast.append(icon, text);
+      elements.toastContainer.appendChild(toast);
+      renderIcons();
+
+      window.setTimeout(() => {
+        toast.style.opacity = "0";
+        window.setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+  </script>
+
+  <div id="pwa-ios-sheet" class="pwa-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-ios-title">
+    <div class="pwa-sheet-card">
+      <h2 id="pwa-ios-title">Pasang pada iPhone / iPad</h2>
+      <p>Safari pada iOS memasang PWA melalui menu perkongsian:</p>
+      <ol>
+        <li>Buka laman ini menggunakan <strong>Safari</strong>.</li>
+        <li>Tekan ikon <strong>Share / Kongsi</strong>.</li>
+        <li>Pilih <strong>Add to Home Screen / Tambah ke Skrin Utama</strong>.</li>
+        <li>Tekan <strong>Add / Tambah</strong>.</li>
+      </ol>
+      <div class="pwa-sheet-actions"><button id="pwa-close-btn" class="pwa-close-btn" type="button">Tutup</button></div>
+    </div>
+  </div>
+
+
+
+  <script>
+    (() => {
+      let deferredInstallPrompt = null;
+      const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      const isSafari = /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(window.navigator.userAgent);
+
+      function initPWA() {
+        const panel = document.getElementById('pwa-install-panel');
+        const button = document.getElementById('pwa-install-btn');
+        const sub = document.getElementById('pwa-install-sub');
+        const sheet = document.getElementById('pwa-ios-sheet');
+        const close = document.getElementById('pwa-close-btn');
+
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', async () => {
+            try {
+              const registration = await navigator.serviceWorker.register('./service-worker.js', { scope: './' });
+              registration.addEventListener('updatefound', () => {
+                const worker = registration.installing;
+                if (!worker) return;
+                worker.addEventListener('statechange', () => {
+                  if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                    if (typeof showToast === 'function') showToast('Versi aplikasi baharu tersedia. Muat semula halaman untuk mengemas kini.', 'success');
+                  }
+                });
+              });
+            } catch (error) {
+              console.error('Pendaftaran service worker gagal:', error);
+            }
+          });
+        }
+
+        if (!panel || !button) return;
+        if (isStandalone()) {
+          panel.classList.add('hidden');
+          return;
+        }
+
+        if (isIOS) {
+          panel.classList.remove('hidden');
+          sub.textContent = isSafari
+            ? 'Pasang melalui Share → Add to Home Screen.'
+            : 'Untuk iPhone/iPad, buka laman ini dalam Safari untuk memasangnya.';
+          button.addEventListener('click', () => {
+            if (isSafari && sheet) sheet.classList.remove('hidden');
+            else alert('Sila buka laman ini menggunakan Safari, kemudian pilih Share → Add to Home Screen.');
+          });
+        }
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+          event.preventDefault();
+          deferredInstallPrompt = event;
+          panel.classList.remove('hidden');
+          sub.textContent = 'Pasang aplikasi DELIMa pada peranti ini untuk akses lebih pantas.';
+        });
+
+        button.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        });
+
+        window.addEventListener('appinstalled', () => {
+          panel.classList.add('hidden');
+          deferredInstallPrompt = null;
+          if (typeof showToast === 'function') showToast('Aplikasi berjaya dipasang.', 'success');
+        });
+
+        if (close && sheet) {
+          close.addEventListener('click', () => sheet.classList.add('hidden'));
+          sheet.addEventListener('click', (event) => {
+            if (event.target === sheet) sheet.classList.add('hidden');
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPWA);
+      else initPWA();
+    })();
+  </script>
+
+</body>
+</html>
