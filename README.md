@@ -8,6 +8,15 @@ Pakej ini boleh terus dimuat naik ke GitHub Pages dan dipasang sebagai Progressi
 - **URL CSV:** `https://docs.google.com/spreadsheets/d/e/2PACX-1vSVbxV2-v8dkEDIRbaTn0xcgb3YpRM1-2uKMUxtOIvrlSQS6mOJtjJPTSHyQI11wZWTFzzf_57W5iWn/pub?gid=824754415&single=true&output=csv`
 - **Logo aplikasi:** logo SK Taman Bukit Indah daripada gambar yang diberikan.
 
+
+## Struktur Google Sheet yang disokong
+
+Versi ini menerima struktur minimum berikut:
+
+`Emel | Nama | Tahun/Tingkatan | Kelas`
+
+Kolum `NO KP MURID` dan `PASSWORD` adalah **pilihan**. Jika kedua-dua kolum ini tiada, sistem tetap memuatkan murid dan hanya memaparkan ID Emel DELIMa tanpa bahagian pengesahan kata laluan.
+
 ## Fail
 
 - `index.html` — sistem utama yang telah ditambah sokongan PWA.
@@ -43,4 +52,4 @@ Service worker sengaja **tidak cache Google Sheets/CSV murid**. Carian ID DELIMa
 
 ## Kemas kini PWA
 
-Jika anda menukar fail sistem selepas deploy, naikkan versi `CACHE_VERSION` dalam `service-worker.js` (contoh `delima-sktbi-v1.0.1`) supaya versi baharu dipasang lebih cepat.
+Jika anda menukar fail sistem selepas deploy, naikkan versi `CACHE_VERSION` dalam `service-worker.js` (contoh `delima-sktbi-v1.0.2`) supaya versi baharu dipasang lebih cepat.

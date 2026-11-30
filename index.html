@@ -694,9 +694,9 @@
           </div>
         </div>
 
-        <div class="divider"></div>
+        <div id="verification-divider" class="divider"></div>
 
-        <div>
+        <div id="verification-section">
           <div class="verify-heading">
             <i data-lucide="lock-keyhole" class="icon-sm"></i>
             <span class="section-label" style="margin:0">Pengesahan Keselamatan</span>
@@ -782,6 +782,8 @@
         verifyBtn: document.getElementById("verify-btn"),
         verifyError: document.getElementById("verify-error"),
         passwordSection: document.getElementById("password-section"),
+        verificationDivider: document.getElementById("verification-divider"),
+        verificationSection: document.getElementById("verification-section"),
         studentPassword: document.getElementById("student-password"),
         copyEmailBtn: document.getElementById("copy-email-btn"),
         copyPasswordBtn: document.getElementById("copy-password-btn"),
@@ -854,7 +856,7 @@
 
         students = parseStudents(text);
         if (!students.length) {
-          throw new Error("Tiada rekod murid ditemui. Semak tajuk kolum dan kandungan Google Sheet.");
+          throw new Error("Tiada rekod murid ditemui. Pastikan sekurang-kurangnya kolum Emel dan Nama mengandungi data, dan semak tajuk kolum Google Sheet.");
         }
 
         students.sort((a, b) => a.name.localeCompare(b.name, "ms", { sensitivity: "base" }));
@@ -896,28 +898,28 @@
         password: findHeader(headers, ["password", "password delima", "kata laluan", "kata laluan delima", "katalaluan"])
       };
 
-      // Sokongan susunan asal: Emel | Nama | Tahun/Tingkatan | Kelas | NO KP MURID | PASSWORD
+      // Struktur minimum yang disokong:
+      // Emel | Nama | Tahun/Tingkatan | Kelas
+      // Kolum NO KP MURID dan PASSWORD adalah pilihan sahaja.
       if (index.email < 0) index.email = 0;
       if (index.name < 0) index.name = 1;
       if (index.year < 0) index.year = 2;
       if (index.className < 0) index.className = 3;
-      if (index.ic < 0) index.ic = 4;
-      if (index.password < 0) index.password = 5;
 
-      const requiredMaxIndex = Math.max(index.email, index.name, index.ic, index.password);
       const seen = new Set();
       const result = [];
+      const cell = (row, columnIndex) => columnIndex >= 0 && columnIndex < row.length ? cleanCell(row[columnIndex]) : "";
 
       for (const row of rows.slice(headerIndex + 1)) {
-        if (!row || row.length <= requiredMaxIndex) continue;
+        if (!row || !row.length) continue;
 
         const student = {
-          email: cleanCell(row[index.email]),
-          name: cleanCell(row[index.name]),
-          year: cleanCell(row[index.year]),
-          className: cleanCell(row[index.className]),
-          ic: cleanCell(row[index.ic]),
-          password: cleanCell(row[index.password])
+          email: cell(row, index.email),
+          name: cell(row, index.name),
+          year: cell(row, index.year),
+          className: cell(row, index.className),
+          ic: cell(row, index.ic),
+          password: cell(row, index.password)
         };
 
         if (!student.name || !student.email) continue;
@@ -1117,11 +1119,15 @@
       elements.passwordSection.classList.add("hidden");
       elements.studentPassword.textContent = "";
 
+      const hasVerification = Boolean(student.ic && student.password);
+      elements.verificationDivider.classList.toggle("hidden", !hasVerification);
+      elements.verificationSection.classList.toggle("hidden", !hasVerification);
+
       elements.loadingState.classList.add("hidden");
       elements.emptyState.classList.add("hidden");
       elements.errorState.classList.add("hidden");
       elements.studentCard.classList.remove("hidden");
-      elements.icInput.focus();
+      if (hasVerification) elements.icInput.focus();
       renderIcons();
     }
 
